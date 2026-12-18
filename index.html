@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="alabaster">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
+  <title>Lee Kok Leong — Admission to the Bar</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- PhotoSwipe v5 Stylesheet (Lightweight ~15KB Lightbox) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & DUAL EDITORIAL THEMES
+       ========================================================================== */
+    :root,
+    [data-theme="alabaster"] {
+      --bg: #FAF9F6;
+      --surface: #F2EFE9;
+      --text-primary: #161616;
+      --text-muted: #6E6A64;
+      --border: rgba(22, 22, 22, 0.09);
+      --border-strong: rgba(22, 22, 22, 0.22);
+      --nav-bg: rgba(250, 249, 246, 0.84);
+      --pill-bg: #161616;
+      --pill-text: #FAF9F6;
+      --toast-bg: #161616;
+      --toast-text: #FAF9F6;
+      --placeholder: #ECE8E0;
+    }
+
+    [data-theme="obsidian"] {
+      --bg: #0D0D0C;
+      --surface: #171715;
+      --text-primary: #EFECE6;
+      --text-muted: #8E8A82;
+      --border: rgba(239, 236, 230, 0.1);
+      --border-strong: rgba(239, 236, 230, 0.26);
+      --nav-bg: rgba(13, 13, 12, 0.84);
+      --pill-bg: #EFECE6;
+      --pill-text: #0D0D0C;
+      --toast-bg: #EFECE6;
+      --toast-text: #0D0D0C;
+      --placeholder: #1B1B18;
+    }
+
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --page-pad-x: 16px;
+      --grid-gap: 10px;
+      --container-max: 1180px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      transition: background-color 0.45s var(--ease-editorial), color 0.45s var(--ease-editorial);
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       1. FULL-BLEED HERO COVER (100dvh)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 580px;
+      overflow: hidden;
+      background-color: #0D0D0C;
+      color: #FAF9F6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transform: scale(1.03);
+      opacity: 0;
+      transition: opacity 1.1s var(--ease-editorial), transform 1.6s var(--ease-editorial);
+    }
+
+    .hero-media.is-loaded {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(10, 10, 9, 0.48) 0%,
+          rgba(10, 10, 9, 0.08) 28%,
+          rgba(10, 10, 9, 0.16) 56%,
+          rgba(10, 10, 9, 0.78) 100%
+        );
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: max(22px, env(safe-area-inset-top)) var(--page-pad-x) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .micro-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .hero-top .micro-label {
+      color: rgba(250, 249, 246, 0.84);
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--page-pad-x) max(34px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(3.15rem, 11vw, 5.75rem);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      color: #FAF9F6;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+      color: rgba(250, 249, 246, 0.86);
+      letter-spacing: 0.01em;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-hero-primary,
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: transform 0.35s var(--ease-editorial), background-color 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial), opacity 0.35s var(--ease-editorial);
+    }
+
+    .btn-hero-primary {
+      background-color: #FAF9F6;
+      color: #161616;
+      border: 1px solid #FAF9F6;
+    }
+
+    .btn-hero-secondary {
+      background-color: rgba(250, 249, 246, 0.08);
+      color: #FAF9F6;
+      border: 1px solid rgba(250, 249, 246, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @media (hover: hover) {
+      .btn-hero-primary:hover {
+        background-color: rgba(250, 249, 246, 0.9);
+        transform: translateY(-1px);
+      }
+      .btn-hero-secondary:hover {
+        background-color: rgba(250, 249, 246, 0.18);
+        border-color: rgba(250, 249, 246, 0.65);
+        transform: translateY(-1px);
+      }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      right: var(--page-pad-x);
+      bottom: max(36px, env(safe-area-inset-bottom));
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(250, 249, 246, 0.65);
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(250, 249, 246, 0.7), rgba(250, 249, 246, 0));
+      animation: pulseHairline 2.6s var(--ease-editorial) infinite;
+    }
+
+    @keyframes pulseHairline {
+      0%, 100% { opacity: 0.35; transform: scaleY(0.85); transform-origin: top; }
+      50% { opacity: 0.95; transform: scaleY(1); transform-origin: top; }
+    }
+
+    @media (min-width: 640px) {
+      .scroll-cue {
+        display: flex;
+      }
+      .hero-actions {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* ==========================================================================
+       2. STICKY MINIMAL NAVIGATION
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.45s var(--ease-editorial), border-color 0.45s var(--ease-editorial);
+    }
+
+    .sticky-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .nav-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px var(--page-pad-x);
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .nav-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: border-color 0.3s var(--ease-editorial), background-color 0.3s var(--ease-editorial);
+    }
+
+    @media (hover: hover) {
+      .theme-toggle:hover {
+        border-color: var(--border-strong);
+        background-color: var(--surface);
+      }
+    }
+
+    .btn-download-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: opacity 0.3s var(--ease-editorial), transform 0.3s var(--ease-editorial);
+    }
+
+    @media (hover: hover) {
+      .btn-download-pill:hover {
+        opacity: 0.86;
+        transform: translateY(-1px);
+      }
+    }
+
+    /* ==========================================================================
+       3. JUSTIFIED EDITORIAL GALLERY (ZERO EMPTY SPACE, ZERO CROPPING)
+       ========================================================================== */
+    .gallery-section {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 26px var(--page-pad-x) 72px;
+    }
+
+    .gallery-meta-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .gallery-chapter-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 4.5vw, 2rem);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .gallery-count {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .editorial-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--grid-gap);
+      width: 100%;
+    }
+
+    .gallery-row {
+      display: flex;
+      align-items: stretch;
+      gap: var(--grid-gap);
+      width: 100%;
+    }
+
+    .photo-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: var(--placeholder);
+      transition: opacity 0.45s var(--ease-editorial);
+    }
+
+    .photo-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.65s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+    }
+
+    .photo-img.is-loaded {
+      opacity: 1;
+    }
+
+    .card-download-btn {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .photo-card:hover .photo-img {
+        transform: scale(1.02);
+      }
+
+      .card-download-btn {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        z-index: 3;
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background-color: rgba(13, 13, 12, 0.62);
+        color: #FAF9F6;
+        border: 1px solid rgba(250, 249, 246, 0.24);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.3s var(--ease-editorial), transform 0.3s var(--ease-editorial), background-color 0.25s ease;
+      }
+
+      .photo-card:hover .card-download-btn,
+      .card-download-btn:focus-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .card-download-btn:hover {
+        background-color: rgba(13, 13, 12, 0.88);
+      }
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --page-pad-x: 36px;
+        --grid-gap: 16px;
+      }
+
+      .nav-top-row {
+        padding: 16px var(--page-pad-x);
+      }
+
+      .gallery-section {
+        padding: 42px var(--page-pad-x) 96px;
+      }
+
+      .gallery-meta-bar {
+        margin-bottom: 28px;
+      }
+
+      .photo-card {
+        border-radius: 4px;
+      }
+    }
+
+    /* ==========================================================================
+       4. UNDERSTATED EDITORIAL FOOTER
+       ========================================================================== */
+    .archive-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      transition: background-color 0.45s var(--ease-editorial), border-color 0.45s var(--ease-editorial);
+    }
+
+    .archive-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 64px var(--page-pad-x) max(56px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2rem, 6.5vw, 3rem);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+    }
+
+    .btn-footer-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      min-height: 50px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: opacity 0.3s var(--ease-editorial), transform 0.3s var(--ease-editorial);
+    }
+
+    @media (hover: hover) {
+      .btn-footer-download:hover {
+        opacity: 0.88;
+        transform: translateY(-1px);
+      }
+    }
+
+    .footer-credit {
+      margin-top: 44px;
+      padding-top: 24px;
+      width: 100%;
+      max-width: 420px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. FLOATING EDITORIAL TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      z-index: 120;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      font-size: 12px;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.38s var(--ease-editorial), transform 0.38s var(--ease-editorial);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: currentColor;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. PHOTOSWIPE CUSTOM EDITORIAL OVERRIDES
+       ========================================================================== */
+    .pswp {
+      --pswp-bg: #0A0A09;
+    }
+
+    .pswp__custom-caption {
+      position: absolute;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      max-width: min(90vw, 560px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(10, 10, 9, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(250, 249, 246, 0.88);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pswp__button--download-single {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: #FAF9F6;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    .pswp__button--download-single:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       HERO COVER (FULL-BLEED 100dvh)
+       ======================================================================== -->
+  <header class="hero" id="top">
+    <img
+      id="hero-image"
+      class="hero-media"
+      src=""
+      alt="Admission to the Bar Cover Portrait"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-top">
+      <span class="micro-label" id="hero-event-label">ADMISSION TO THE BAR</span>
+      <span class="micro-label" id="hero-date">18 DECEMBER 2026</span>
+    </div>
+
+    <div class="hero-bottom">
+      <h1 class="hero-title" id="hero-honoree">Lee Kok Leong</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Long Call · High Court of Malaya</p>
+
+      <div class="hero-actions">
+        <a href="#gallery" class="btn-hero-primary">Enter Gallery</a>
+        <button type="button" class="btn-hero-secondary" data-download-all>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download All</span>
+        </button>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="micro-label" style="font-size: 9px; letter-spacing: 0.24em;">Scroll</span>
+        <span class="scroll-cue-line"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       STICKY MINIMAL NAVIGATION
+       ======================================================================== -->
+  <nav class="sticky-header" aria-label="Gallery navigation">
+    <div class="sticky-inner">
+      <div class="nav-top-row">
+        <a href="#top" class="nav-brand">
+          <span class="nav-brand-name" id="nav-honoree">Lee Kok Leong</span>
+          <span class="nav-brand-sub" id="nav-event-sub">Admission to the Bar</span>
+        </a>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Switch Alabaster / Obsidian theme"
+          >
+          </button>
+
+          <button type="button" class="btn-download-pill" data-download-all>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download All</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       JUSTIFIED EDITORIAL GALLERY
+       ======================================================================== -->
+  <main class="gallery-section" id="gallery">
+    <div class="gallery-meta-bar">
+      <h2 class="gallery-chapter-heading">All Photographs</h2>
+      <span class="gallery-count" id="photo-count">40 photographs</span>
+    </div>
+
+    <div class="editorial-grid" id="editorial-grid">
+      <!-- Justified rows injected from GALLERY_CONFIG -->
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       UNDERSTATED EDITORIAL FOOTER
+       ======================================================================== -->
+  <footer class="archive-footer">
+    <div class="archive-footer-inner">
+      <span class="footer-eyebrow">Full-Resolution Archive</span>
+      <h2 class="footer-heading">Keep the entire collection</h2>
+      <p class="footer-meta" id="footer-meta">
+        Full-resolution originals · 40 photographs · 42 MB ZIP
+      </p>
+
+      <button type="button" class="btn-footer-download" data-download-all>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Download All Photos (.ZIP)</span>
+      </button>
+
+      <p class="footer-credit" id="footer-credit">
+        Photographed by Jason Ng · Penang
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Editorial Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message">Preparing archive download...</span>
+  </div>
+
+  <!-- ========================================================================
+       GALLERY CONFIGURATION & APPLICATION LOGIC (ESM)
+       ======================================================================== -->
+  <script type="module">
+    const GALLERY_CONFIG = {
+      honoree: 'Lee Kok Leong',
+      eventLabel: 'ADMISSION TO THE BAR',
+      subtitle: 'Long Call · High Court of Malaya',
+      date: '18 DECEMBER 2026',
+      venue: 'Penang',
+      photographer: 'Jason Ng',
+      archiveSizeLabel: '42 MB ZIP',
+      downloadAllZipUrl: 'https://github.com/jason10082/Lee-Kok-Leong-long-call/releases/download/v1.0/Lee-Kok-Leong-Long-Call-FullRes.zip',
+
+      // Swap to whichever portrait/cover photo you want on the opening screen
+      heroImage: './web/LC-022.webp',
+
+      photos: [
+        {
+          "id": "LC-001",
+          "src": "./web/LC-001.webp",
+          "fullSrc": "./full/LC-001.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-002",
+          "src": "./web/LC-002.webp",
+          "fullSrc": "./full/LC-002.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-003",
+          "src": "./web/LC-003.webp",
+          "fullSrc": "./full/LC-003.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-004",
+          "src": "./web/LC-004.webp",
+          "fullSrc": "./full/LC-004.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-005",
+          "src": "./web/LC-005.webp",
+          "fullSrc": "./full/LC-005.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-006",
+          "src": "./web/LC-006.webp",
+          "fullSrc": "./full/LC-006.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-007",
+          "src": "./web/LC-007.webp",
+          "fullSrc": "./full/LC-007.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-008",
+          "src": "./web/LC-008.webp",
+          "fullSrc": "./full/LC-008.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-009",
+          "src": "./web/LC-009.webp",
+          "fullSrc": "./full/LC-009.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-010",
+          "src": "./web/LC-010.webp",
+          "fullSrc": "./full/LC-010.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-011",
+          "src": "./web/LC-011.webp",
+          "fullSrc": "./full/LC-011.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-012",
+          "src": "./web/LC-012.webp",
+          "fullSrc": "./full/LC-012.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-013",
+          "src": "./web/LC-013.webp",
+          "fullSrc": "./full/LC-013.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-014",
+          "src": "./web/LC-014.webp",
+          "fullSrc": "./full/LC-014.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-015",
+          "src": "./web/LC-015.webp",
+          "fullSrc": "./full/LC-015.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-016",
+          "src": "./web/LC-016.webp",
+          "fullSrc": "./full/LC-016.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-017",
+          "src": "./web/LC-017.webp",
+          "fullSrc": "./full/LC-017.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-018",
+          "src": "./web/LC-018.webp",
+          "fullSrc": "./full/LC-018.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-019",
+          "src": "./web/LC-019.webp",
+          "fullSrc": "./full/LC-019.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-020",
+          "src": "./web/LC-020.webp",
+          "fullSrc": "./full/LC-020.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-021",
+          "src": "./web/LC-021.webp",
+          "fullSrc": "./full/LC-021.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-022",
+          "src": "./web/LC-022.webp",
+          "fullSrc": "./full/LC-022.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-023",
+          "src": "./web/LC-023.webp",
+          "fullSrc": "./full/LC-023.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-024",
+          "src": "./web/LC-024.webp",
+          "fullSrc": "./full/LC-024.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-025",
+          "src": "./web/LC-025.webp",
+          "fullSrc": "./full/LC-025.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-026",
+          "src": "./web/LC-026.webp",
+          "fullSrc": "./full/LC-026.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-027",
+          "src": "./web/LC-027.webp",
+          "fullSrc": "./full/LC-027.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-028",
+          "src": "./web/LC-028.webp",
+          "fullSrc": "./full/LC-028.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-029",
+          "src": "./web/LC-029.webp",
+          "fullSrc": "./full/LC-029.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-030",
+          "src": "./web/LC-030.webp",
+          "fullSrc": "./full/LC-030.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-031",
+          "src": "./web/LC-031.webp",
+          "fullSrc": "./full/LC-031.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-032",
+          "src": "./web/LC-032.webp",
+          "fullSrc": "./full/LC-032.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-033",
+          "src": "./web/LC-033.webp",
+          "fullSrc": "./full/LC-033.jpg",
+          "w": 1600,
+          "h": 1067,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-034",
+          "src": "./web/LC-034.webp",
+          "fullSrc": "./full/LC-034.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-035",
+          "src": "./web/LC-035.webp",
+          "fullSrc": "./full/LC-035.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-036",
+          "src": "./web/LC-036.webp",
+          "fullSrc": "./full/LC-036.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-037",
+          "src": "./web/LC-037.webp",
+          "fullSrc": "./full/LC-037.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-038",
+          "src": "./web/LC-038.webp",
+          "fullSrc": "./full/LC-038.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-039",
+          "src": "./web/LC-039.webp",
+          "fullSrc": "./full/LC-039.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        },
+        {
+          "id": "LC-040",
+          "src": "./web/LC-040.webp",
+          "fullSrc": "./full/LC-040.jpg",
+          "w": 1067,
+          "h": 1600,
+          "featured": false,
+          "caption": ""
+        }
+      ]
+    };
+
+    // ========================================================================
+    // STATE & DOM REFERENCES
+    // ========================================================================
+    let lightbox = null;
+    let toastTimer = null;
+    let lastLayoutWidth = 0;
+    const cardCache = new Map();
+
+    const els = {
+      heroImage: document.getElementById('hero-image'),
+      heroEventLabel: document.getElementById('hero-event-label'),
+      heroDate: document.getElementById('hero-date'),
+      heroHonoree: document.getElementById('hero-honoree'),
+      heroSubtitle: document.getElementById('hero-subtitle'),
+      navHonoree: document.getElementById('nav-honoree'),
+      navEventSub: document.getElementById('nav-event-sub'),
+      photoCount: document.getElementById('photo-count'),
+      grid: document.getElementById('editorial-grid'),
+      footerMeta: document.getElementById('footer-meta'),
+      footerCredit: document.getElementById('footer-credit'),
+      themeToggle: document.getElementById('theme-toggle'),
+      metaThemeColor: document.getElementById('meta-theme-color'),
+      toast: document.getElementById('toast'),
+      toastMessage: document.getElementById('toast-message'),
+    };
+
+    // ========================================================================
+    // HYDRATE STATIC METADATA FROM GALLERY_CONFIG
+    // ========================================================================
+    function hydrateMetadata() {
+      document.title = `${GALLERY_CONFIG.honoree} — ${GALLERY_CONFIG.eventLabel}`;
+      els.heroEventLabel.textContent = GALLERY_CONFIG.eventLabel;
+      els.heroDate.textContent = GALLERY_CONFIG.date;
+      els.heroHonoree.textContent = GALLERY_CONFIG.honoree;
+      els.heroSubtitle.textContent = GALLERY_CONFIG.subtitle;
+      els.navHonoree.textContent = GALLERY_CONFIG.honoree;
+      els.navEventSub.textContent = GALLERY_CONFIG.eventLabel;
+
+      els.footerMeta.textContent = `Full-resolution originals · ${GALLERY_CONFIG.photos.length} photographs · ${GALLERY_CONFIG.archiveSizeLabel}`;
+      els.footerCredit.textContent = `Photographed by ${GALLERY_CONFIG.photographer} · ${GALLERY_CONFIG.venue}`;
+
+      els.heroImage.onload = () => els.heroImage.classList.add('is-loaded');
+      els.heroImage.onerror = () => {
+        els.heroImage.onerror = null;
+        els.heroImage.src = 'https://placehold.co/1200x1600/171715/EFECE6?text=Admission+to+the+Bar';
+        els.heroImage.classList.add('is-loaded');
+      };
+      els.heroImage.src = GALLERY_CONFIG.heroImage;
+      if (els.heroImage.complete && els.heroImage.naturalWidth > 0) {
+        els.heroImage.classList.add('is-loaded');
+      }
+    }
+
+    // ========================================================================
+    // DUAL EDITORIAL THEME TOGGLE (ALABASTER / OBSIDIAN)
+    // ========================================================================
+    const SUN_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+    const MOON_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      els.themeToggle.innerHTML = theme === 'alabaster' ? MOON_ICON : SUN_ICON;
+      els.metaThemeColor.setAttribute('content', theme === 'alabaster' ? '#FAF9F6' : '#0D0D0C');
+      try {
+        localStorage.setItem('longcall_gallery_theme', theme);
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      let saved = 'alabaster';
+      try {
+        saved = localStorage.getItem('longcall_gallery_theme') || 'alabaster';
+      } catch (_) {}
+      applyTheme(saved === 'obsidian' ? 'obsidian' : 'alabaster');
+
+      els.themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'alabaster' ? 'obsidian' : 'alabaster');
+      });
+    }
+
+    // ========================================================================
+    // TOAST NOTIFICATION HELPER
+    // ========================================================================
+    function showToast(message, duration = 4200) {
+      els.toastMessage.textContent = message;
+      els.toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove('is-visible');
+      }, duration);
+    }
+
+    // ========================================================================
+    // TRUE ONE-PRESS "DOWNLOAD ALL" HANDLER
+    // ========================================================================
+    function triggerDownloadAll() {
+      const zipUrl = (GALLERY_CONFIG.downloadAllZipUrl || '').trim();
+      const safeName = GALLERY_CONFIG.honoree.replace(/\s+/g, '-');
+
+      try {
+        if (!zipUrl || zipUrl === 'DEMO_MODE') {
+          const manifest = [
+            `${GALLERY_CONFIG.honoree} — ${GALLERY_CONFIG.eventLabel}`,
+            `${GALLERY_CONFIG.subtitle} (${GALLERY_CONFIG.date})`,
+            `Archive: ${GALLERY_CONFIG.photos.length} photographs (${GALLERY_CONFIG.archiveSizeLabel})`,
+            ``,
+            `HOW TO ENABLE YOUR REAL .ZIP ARCHIVE:`,
+            `1. Upload the generated .zip file to Cloudflare R2 (10GB free, zero egress fees).`,
+            `2. Paste the public R2 URL into GALLERY_CONFIG.downloadAllZipUrl inside index.html.`,
+          ].join('\n');
+
+          const blob = new Blob([manifest], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${safeName}-Long-Call-Archive-README.txt`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          showToast(
+            'Demo download triggered — paste your Cloudflare R2 .zip link in GALLERY_CONFIG to serve the real archive.',
+            5200
+          );
+          return;
+        }
+
+        const link = document.createElement('a');
+        link.href = zipUrl;
+        link.setAttribute('download', `${safeName}-Long-Call-FullRes.zip`);
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        showToast(`Preparing archive download · Full-Res (${GALLERY_CONFIG.archiveSizeLabel})`);
+      } catch (err) {
+        console.error('Archive download failed:', err);
+        showToast('Could not start download. Please try again.', 4000);
+      }
+    }
+
+    // ========================================================================
+    // SINGLE-PHOTO DOWNLOAD HELPER
+    // ========================================================================
+    async function triggerSinglePhotoDownload(photo) {
+      const filename = `${GALLERY_CONFIG.honoree.replace(/\s+/g, '-')}-${photo.id}.jpg`;
+      showToast(`Downloading ${photo.id}...`, 2600);
+
+      try {
+        const res = await fetch(photo.fullSrc || photo.src, { mode: 'cors' });
+        if (!res.ok) throw new Error('Network response not ok');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      } catch (_) {
+        const a = document.createElement('a');
+        a.href = photo.fullSrc || photo.src;
+        a.download = filename;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    }
+
+    // ========================================================================
+    // JUSTIFIED EDITORIAL ROW PARTITIONING (OPTIMAL ZERO-GAP PACKING)
+    // ========================================================================
+    function buildJustifiedRows(photos, containerWidth, gap) {
+      const n = photos.length;
+      if (n === 0) return [];
+
+      const isMobile = containerWidth < 640;
+      const targetHeight = isMobile ? 255 : containerWidth < 1024 ? 330 : 390;
+      const maxPerRow = isMobile ? 2 : containerWidth < 1024 ? 4 : 5;
+
+      const dp = new Array(n + 1).fill(Infinity);
+      const prev = new Array(n + 1).fill(0);
+      dp[0] = 0;
+
+      for (let i = 1; i <= n; i++) {
+        let ratioSum = 0;
+        let hasFeatured = false;
+
+        for (let j = i - 1; j >= Math.max(0, i - maxPerRow); j--) {
+          const p = photos[j];
+          const count = i - j;
+          if (p.featured) hasFeatured = true;
+          if (hasFeatured && count > 1) break;
+
+          ratioSum += p.w / p.h;
+          const availableWidth = Math.max(100, containerWidth - gap * (count - 1));
+          const rowHeight = availableWidth / ratioSum;
+
+          let cost = Math.pow(Math.log(rowHeight / targetHeight), 2);
+
+          // On mobile, avoid squeezing a portrait beside a wide landscape
+          if (isMobile && count === 2) {
+            const r0 = photos[j].w / photos[j].h;
+            const r1 = photos[j + 1].w / photos[j + 1].h;
+            if ((r0 > 1.1 && r1 < 0.9) || (r0 < 0.9 && r1 > 1.1)) {
+              cost += 0.85;
+            }
+          }
+
+          // On tablet/desktop, discourage oversized single-portrait rows
+          if (!isMobile && rowHeight > targetHeight * 1.85) {
+            cost += 2.5;
+          }
+
+          if (dp[j] + cost < dp[i]) {
+            dp[i] = dp[j] + cost;
+            prev[i] = j;
+          }
+        }
+      }
+
+      const rows = [];
+      let curr = n;
+      while (curr > 0) {
+        const start = prev[curr];
+        rows.push(photos.slice(start, curr));
+        curr = start;
+      }
+      return rows.reverse();
+    }
+
+    function createPhotoCard(photo) {
+      if (cardCache.has(photo.id)) return cardCache.get(photo.id);
+
+      const card = document.createElement('article');
+      card.className = 'photo-card';
+      card.style.flex = `${photo.w / photo.h} 1 0%`;
+
+      const link = document.createElement('a');
+      link.className = 'photo-link';
+      link.href = photo.fullSrc || photo.src;
+      link.setAttribute('data-pswp-width', String(photo.w));
+      link.setAttribute('data-pswp-height', String(photo.h));
+      link.setAttribute('data-caption', photo.caption || '');
+      link.setAttribute('data-photo-id', photo.id);
+      link.style.aspectRatio = `${photo.w} / ${photo.h}`;
+
+      const img = document.createElement('img');
+      img.className = 'photo-img';
+      img.alt = photo.caption || `${GALLERY_CONFIG.honoree} Long Call ${photo.id}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = photo.w;
+      img.height = photo.h;
+
+      img.onload = () => img.classList.add('is-loaded');
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = `https://placehold.co/${photo.w}x${photo.h}/ECE8E0/6E6A64?text=${encodeURIComponent(photo.id)}`;
+        img.classList.add('is-loaded');
+      };
+      img.src = photo.src;
+      if (img.complete && img.naturalWidth > 0) {
+        img.classList.add('is-loaded');
+      }
+
+      link.appendChild(img);
+      card.appendChild(link);
+
+      const dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'card-download-btn';
+      dlBtn.setAttribute('aria-label', `Download photo ${photo.id}`);
+      dlBtn.title = 'Download full-resolution photo';
+      dlBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+      dlBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerSinglePhotoDownload(photo);
+      });
+
+      card.appendChild(dlBtn);
+      cardCache.set(photo.id, card);
+      return card;
+    }
+
+    function renderGrid(force = false) {
+      const containerWidth = Math.round(els.grid.getBoundingClientRect().width || window.innerWidth - 32);
+      if (!force && Math.abs(containerWidth - lastLayoutWidth) < 24) return;
+      lastLayoutWidth = containerWidth;
+
+      const photos = GALLERY_CONFIG.photos;
+      els.photoCount.textContent = `${photos.length} ${photos.length === 1 ? 'photograph' : 'photographs'}`;
+
+      const gap = parseFloat(getComputedStyle(els.grid).gap) || 10;
+      const rows = buildJustifiedRows(photos, containerWidth, gap);
+
+      const fragment = document.createDocumentFragment();
+      rows.forEach((rowPhotos) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'gallery-row';
+        rowPhotos.forEach((photo) => {
+          rowEl.appendChild(createPhotoCard(photo));
+        });
+        fragment.appendChild(rowEl);
+      });
+
+      els.grid.innerHTML = '';
+      els.grid.appendChild(fragment);
+      initPhotoSwipe();
+    }
+
+    // ========================================================================
+    // PHOTOSWIPE v5 LIGHTBOX (WITH CUSTOM DOWNLOAD & CAPTION)
+    // ========================================================================
+    async function initPhotoSwipe() {
+      if (lightbox) {
+        lightbox.destroy();
+        lightbox = null;
+      }
+
+      try {
+        const { default: PhotoSwipeLightbox } = await import(
+          'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js'
+        );
+
+        lightbox = new PhotoSwipeLightbox({
+          gallery: '#editorial-grid',
+          children: 'a.photo-link',
+          pswpModule: () =>
+            import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js'),
+          bgOpacity: 0.96,
+          paddingFn: (viewportSize) => ({
+            top: viewportSize.x < 768 ? 56 : 40,
+            bottom: viewportSize.x < 768 ? 64 : 56,
+            left: viewportSize.x < 768 ? 0 : 32,
+            right: viewportSize.x < 768 ? 0 : 32,
+          }),
+        });
+
+        lightbox.on('uiRegister', () => {
+          lightbox.pswp.ui.registerElement({
+            name: 'download-single',
+            order: 8,
+            isButton: true,
+            tagName: 'button',
+            title: 'Download photo',
+            html: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+            onClick: (_event, _el, pswp) => {
+              const currEl = pswp.currSlide?.data?.element;
+              const photoId = currEl?.getAttribute('data-photo-id');
+              const photo = GALLERY_CONFIG.photos.find((p) => p.id === photoId) || {
+                id: 'Photo',
+                fullSrc: pswp.currSlide?.data?.src,
+              };
+              triggerSinglePhotoDownload(photo);
+            },
+          });
+
+          lightbox.pswp.ui.registerElement({
+            name: 'custom-caption',
+            order: 9,
+            isButton: false,
+            appendTo: 'root',
+            html: '',
+            onInit: (el) => {
+              lightbox.pswp.on('change', () => {
+                const currEl = lightbox.pswp.currSlide?.data?.element;
+                const caption = currEl?.getAttribute('data-caption') || '';
+                el.textContent = caption;
+                el.style.display = caption ? 'block' : 'none';
+              });
+            },
+          });
+        });
+
+        lightbox.init();
+      } catch (err) {
+        console.warn('PhotoSwipe CDN unavailable, using direct image fallback.', err);
+        document.querySelectorAll('#editorial-grid a.photo-link').forEach((a) => {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener');
+        });
+      }
+    }
+
+    // ========================================================================
+    // BIND GLOBAL EVENTS & BOOT
+    // ========================================================================
+    document.querySelectorAll('[data-download-all]').forEach((btn) => {
+      btn.addEventListener('click', triggerDownloadAll);
+    });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderGrid(false), 120);
+    });
+
+    hydrateMetadata();
+    initTheme();
+    renderGrid(true);
+  </script>
+</body>
+</html>
